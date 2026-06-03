@@ -1,0 +1,27 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: purplle-backend
+    ports:
+      - "8000:8000"
+    environment:
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ./backend:/app
+      - ./CCTV Footage:/app/CCTV Footage
+      - ./purplle_analytics.db:/app/purplle_analytics.db
+
+  frontend:
+    build:
+      context: ./dashboard
+    container_name: purplle-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://backend:8000/api
+      NEXT_TELEMETRY_DISABLED: "1"
+    depends_on:
+      - backend
+    volumes:
+      - ./dashboard:/app

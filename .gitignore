@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+dashboard/node_modules/
+dashboard/.next/
+dashboard/out/
+dashboard/tsconfig.tsbuildinfo
+dashboard/.env*.local
+
+*.log
+.env
+.DS_Store
+Thumbs.db
+
+# Local/generated data and heavyweight CV assets.
+purplle_analytics.db
+*.pt
+CCTV Footage/
